@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bad Man Engineering Solution - Premium engineering agency designing high-performance web development, app development, interior management, inventory systems, automatic billing, and AI tools integration.">
+    <title>BAD MAN Engineering Solution | Premium Systems & Automations</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+    
+    <!-- CDN Dependencies -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+<body>
+    <!-- Custom Loading Overlay -->
+    <div class="loader-overlay" id="loader">
+        <div class="loader-content">
+            <span class="loader-logo">&lt;BMES/&gt;</span>
+            <div class="loader-progress-bar">
+                <div class="loader-progress-fill" id="loader-progress"></div>
+            </div>
+            <div class="loader-percentage" id="loader-percent">0%</div>
+        </div>
+    </div>
+
+    <!-- Premium Navbar -->
+    <header class="navbar" id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <span class="logo-accent">&lt;</span>BMES<span class="logo-accent">/&gt;</span>
+            </a>
+            <nav class="nav-menu" id="nav-navigation">
+                <a href="#home" class="nav-link active" id="link-home">Home</a>
+                <a href="#manifesto" class="nav-link" id="link-manifesto">Manifesto</a>
+                <a href="#solutions" class="nav-link" id="link-solutions">Solutions</a>
+                <a href="#services" class="nav-link" id="link-services">Expertise</a>
+                <a href="#tech" class="nav-link" id="link-tech">Tech Stack</a>
+                <a href="#connect" class="nav-link" id="link-connect">Contact</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-btn" aria-label="Toggle Light/Dark Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Mobile Menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu-drawer">
+        <nav class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#manifesto" class="mobile-nav-link">Manifesto</a>
+            <a href="#solutions" class="mobile-nav-link">Solutions</a>
+            <a href="#services" class="mobile-nav-link">Expertise</a>
+            <a href="#tech" class="mobile-nav-link">Tech Stack</a>
+            <a href="#connect" class="mobile-nav-link">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Main Container -->
+    <main>
+        <!-- Section 00: Hero Split Section -->
+        <section id="home" class="hero-split">
+            <!-- Left Side: Image Viewport -->
+            <div class="hero-image-pane" id="image-pane">
+                <div class="image-overlay"></div>
+                <img src="hero.jpg" alt="BAD MAN Engineering Solution Workspace" class="hero-profile-img" id="profile-img">
+                <div class="image-floating-badge">
+                    <span class="badge-dot"></span>
+                    <span class="badge-text">Systems Active & Accepting Clients</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Content and Brand Details -->
+            <div class="hero-content-pane" id="content-pane">
+                <div class="content-wrapper">
+                    <div class="badge-role">ENGINEERING BEYOND LIMITS</div>
+                    
+                    <h1 class="dev-title" id="dev-title-header">
+                        BAD MAN<br><span class="gradient-text">ENGINEERING</span>
+                    </h1>
+                    
+                    <div class="dev-subtitle" id="dev-subtitle-text">
+                        High-performance <span class="highlight-name">Systems & Automations</span>
+                    </div>
+                    
+                    <!-- Interactive Hover Quote -->
+                    <div class="quote-container" id="interactive-quote" role="blockquote">
+                        "We don't just write code or plan layouts. We eliminate friction, build automated workflows, and construct digital assets that scale your business operations."
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 01: Manifesto Section -->
+        <section id="manifesto" class="manifesto-section">
+            <div class="manifesto-container">
+                <div class="manifesto-meta">
+                    <span class="manifesto-number">01</span>
+                    <div class="manifesto-line"></div>
+                    <span class="manifesto-badge">Manifesto</span>
+                </div>
+                <div class="manifesto-content">
+                    <p class="manifesto-text" id="manifesto-text-reveal">
+                        We believe that engineering is the deliberate removal of human friction. Whether building high-performance web applications, fluid mobile platforms, designing automated interior architectures, structuring inventory trackers, deploying smart billing engines, or weaving AI agents into everyday operations—our mission remains identical: we engineer absolute automation. We craft digital architecture that works relentlessly while your business grows. Zero compromises, pure efficiency.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 02: Selected Works / Core Solutions (Horizontal Scroll) -->
+        <section id="solutions" class="projects-section">
+            <div class="projects-header">
+                <div class="projects-header-left">
+                    <span class="projects-number">02</span>
+                    <div class="projects-line"></div>
+                    <span class="projects-badge">Our Solutions</span>
+                </div>
+                <h2 class="projects-title">Core Disciplines</h2>
+            </div>
+            
+            <div class="projects-track-container">
+                <div class="projects-track" id="projects-horizontal-track">
+                    
+                    <!-- Card 1: Web Dev -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1547082299-de196ea013d6?q=80&w=800&auto=format&fit=crop" alt="Web Development Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Software Engineering</p>
+                                    <h3 class="project-card-title">Web Development</h3>
+                                    <p class="project-description">Stunning web apps built for maximum performance, loading speed, and modern styling. Powered by React, Next.js, and smooth motion graphics.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">Web Dev</span>
+                                <h4 class="project-name">Next-Gen Web Apps</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">React / Next</span>
+                                <span class="project-tag">GSAP</span>
+                                <span class="project-tag">SSR</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: App Dev -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop" alt="App Development Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Mobile Engineering</p>
+                                    <h3 class="project-card-title">App Development</h3>
+                                    <p class="project-description">High-performance cross-platform mobile apps with fluid gestures, responsive layouts, and highly optimized local data management.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">App Dev</span>
+                                <h4 class="project-name">Native & Hybrid Apps</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">Flutter</span>
+                                <span class="project-tag">Swift / Kotlin</span>
+                                <span class="project-tag">UI/UX</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Interior Management -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=800&auto=format&fit=crop" alt="Interior Management Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Space Design</p>
+                                    <h3 class="project-card-title">Interior Management</h3>
+                                    <p class="project-description">Designing modular layouts and tracking physical space systems. Digital mapping, layout blueprints, and integrated logistics control.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">Space</span>
+                                <h4 class="project-name">Interior Architecture</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">Digital Twin</span>
+                                <span class="project-tag">CAD / BIM</span>
+                                <span class="project-tag">Ergonomics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Inventory Management -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop" alt="Inventory Management Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Operations</p>
+                                    <h3 class="project-card-title">Inventory Management</h3>
+                                    <p class="project-description">Real-time stock tracking systems with automatic notifications, batch classification, and barcode/RFID API synchronization.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">Logistics</span>
+                                <h4 class="project-name">Smart Warehousing</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">RFID / Barcode</span>
+                                <span class="project-tag">API Synced</span>
+                                <span class="project-tag">Realtime DB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Automatic Billing -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=800&auto=format&fit=crop" alt="Automatic Billing Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Automation</p>
+                                    <h3 class="project-card-title">Automatic Billing</h3>
+                                    <p class="project-description">Frictionless transaction engines processing invoices, subscriptions, and recurring receipts without manual oversight. Highly secure.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">Finance</span>
+                                <h4 class="project-name">Billing & Invoicing</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">Autopilot</span>
+                                <span class="project-tag">Stripe Sync</span>
+                                <span class="project-tag">Audit Logs</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: AI Tools Integration -->
+                    <div class="project-card">
+                        <div class="project-image-container">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780efad99a?q=80&w=800&auto=format&fit=crop" alt="AI Tools Integration Portfolio" class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-overlay-content">
+                                    <p class="project-category">Applied AI</p>
+                                    <h3 class="project-card-title">AI Tools Integration</h3>
+                                    <p class="project-description">Injecting LLMs, computer vision, and machine learning pipelines into standard business infrastructure to automate text and media tasks.</p>
+                                    <div class="project-links">
+                                        <a href="#connect" class="project-link-btn">Inquire Now <span class="arrow">↗</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-meta">
+                            <div class="project-info">
+                                <span class="project-year">AI</span>
+                                <h4 class="project-name">Intelligent Agents</h4>
+                            </div>
+                            <div class="project-tags">
+                                <span class="project-tag">LLMs / Agents</span>
+                                <span class="project-tag">NLP Pipelines</span>
+                                <span class="project-tag">Vector DB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 03: Services Section (Split Sticky Highlight) -->
+        <section id="services" class="services-section">
+            <div class="services-container">
+                <div class="services-sidebar">
+                    <div class="services-meta">
+                        <span class="services-number">03</span>
+                        <div class="services-line"></div>
+                        <span class="services-badge">Expertise</span>
+                    </div>
+                    <h2 class="services-heading">Areas of<br>Capability</h2>
+                </div>
+                <div class="services-list">
+                    <div class="service-item" id="service-web">
+                        <h3 class="service-title">Digital Platforms</h3>
+                        <p class="service-desc">We build lightning-fast web architectures and multi-tenant applications using Next.js and secure APIs that load instantly and perform flawlessly.</p>
+                        <div class="service-item-line"></div>
+                    </div>
+                    <div class="service-item" id="service-app">
+                        <h3 class="service-title">Mobile Engineering</h3>
+                        <p class="service-desc">Delivering beautiful cross-platform hybrid and native applications featuring advanced offline synchronization and smooth state management.</p>
+                        <div class="service-item-line"></div>
+                    </div>
+                    <div class="service-item" id="service-interior">
+                        <h3 class="service-title">Spatial & Inventory</h3>
+                        <p class="service-desc">We combine modular layout systems and interior blueprint planning with automatic inventory registers and barcoding schemas to synchronize digital databases with physical stock.</p>
+                        <div class="service-item-line"></div>
+                    </div>
+                    <div class="service-item" id="service-autopilot">
+                        <h3 class="service-title">Financial Autopilot</h3>
+                        <p class="service-desc">Constructing secure payment ledger integrations and automatic recurring billing portals designed to automate invoicing with zero human overhead.</p>
+                        <div class="service-item-line"></div>
+                    </div>
+                    <div class="service-item" id="service-ai">
+                        <h3 class="service-title">Cognitive Automation</h3>
+                        <p class="service-desc">Connecting deep learning networks, custom retrieval models, and semantic databases directly into your operational systems to handle content workflows autonomously.</p>
+                        <div class="service-item-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 04: Quote & Illustration Section -->
+        <section id="quote-page" class="quote-page-section">
+            <div class="quote-page-container">
+                <!-- Left: Stable Image -->
+                <div class="quote-page-left">
+                    <div class="quote-page-image-wrapper">
+                        <img src="illustration.jpg" alt="BAD MAN Engineering Solution Concept Model" class="quote-page-image">
+                    </div>
+                </div>
+                <!-- Right: Word-by-Word Text Reveal -->
+                <div class="quote-page-right">
+                    <h2 class="quote-page-text" id="quote-reveal-text">
+                        Architectural Precision. Digital Automation. We build the infrastructure that empowers your company to scale.
+                    </h2>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 05: Tech Stack Section -->
+        <section id="tech" class="tech-section">
+            <div class="tech-container">
+                <!-- Left: Bold Title -->
+                <div class="tech-sidebar">
+                    <div class="tech-meta">
+                        <span class="tech-number">05</span>
+                        <div class="tech-line"></div>
+                        <span class="tech-badge">Tools</span>
+                    </div>
+                    <h2 class="tech-heading">Engine<br>Stack</h2>
+                    <p class="tech-subtitle">We deploy a robust set of cutting-edge libraries, tools, and environments. Every asset is carefully audited to guarantee performance, scaling, and ironclad stability.</p>
+                </div>
+                
+                <!-- Right: Scrolling Tech Words -->
+                <div class="tech-scroller-wrapper">
+                    <!-- Row 1: Moves Left -->
+                    <div class="tech-scroller-row row-1" id="tech-row-1">
+                        <div class="tech-word" data-word="Next.js">Next.js</div>
+                        <div class="tech-word" data-word="Flutter">Flutter</div>
+                        <div class="tech-word" data-word="GSAP">GSAP</div>
+                        <div class="tech-word" data-word="Node.js">Node.js</div>
+                        <div class="tech-word" data-word="Python">Python</div>
+                        <div class="tech-word" data-word="PostgreSQL">PostgreSQL</div>
+                        <div class="tech-word" data-word="Docker">Docker</div>
+                    </div>
+                    <!-- Row 2: Moves Right -->
+                    <div class="tech-scroller-row row-2" id="tech-row-2">
+                        <div class="tech-word" data-word="Lenis">Lenis</div>
+                        <div class="tech-word" data-word="TensorFlow">TensorFlow</div>
+                        <div class="tech-word" data-word="OpenAI">OpenAI</div>
+                        <div class="tech-word" data-word="FastAPI">FastAPI</div>
+                        <div class="tech-word" data-word="Stripe">Stripe</div>
+                        <div class="tech-word" data-word="Matter.js">Matter.js</div>
+                        <div class="tech-word" data-word="Redis">Redis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 06: Core Pillars (Staggered Scroll) -->
+        <section id="pillars" class="cert-section">
+            <div class="cert-container">
+                <!-- Top: Header -->
+                <div class="cert-header">
+                    <div class="cert-meta">
+                        <span class="cert-number">06</span>
+                        <div class="cert-line"></div>
+                        <span class="cert-badge">Pillars</span>
+                    </div>
+                    <h2 class="cert-heading">Core Directives</h2>
+                    <p class="cert-subtitle">Every project engineered by Bad Man Engineering Solution aligns with these fundamental principles of modern architecture.</p>
+                </div>
+                
+                <!-- Bottom: Directives List -->
+                <div class="cert-list">
+                    <!-- Pillar 1 -->
+                    <div class="cert-item">
+                        <span class="cert-issuer">01 / ARCHITECTURE</span>
+                        <h3 class="cert-title">Ironclad Precision</h3>
+                        <p class="cert-desc">We structure web platforms and database schemata with clean modularity. No loose ends, no legacy bloat—just bulletproof builds that handle scale.</p>
+                        <div class="cert-item-line"></div>
+                    </div>
+                    <!-- Pillar 2 -->
+                    <div class="cert-item">
+                        <span class="cert-issuer">02 / INTEGRATION</span>
+                        <h3 class="cert-title">Unified Autopilot</h3>
+                        <p class="cert-desc">From automatic billing gateways to AI-driven inventory tracking, we construct automated conduits that communicate with no delay.</p>
+                        <div class="cert-item-line"></div>
+                    </div>
+                    <!-- Pillar 3 -->
+                    <div class="cert-item">
+                        <span class="cert-issuer">03 / SECURITY</span>
+                        <h3 class="cert-title">Encrypted Integrity</h3>
+                        <p class="cert-desc">Security is native. All databases, billing systems, and API pipelines feature multi-factor credential layers and strict access parameters.</p>
+                        <div class="cert-item-line"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 07: Let's Connect (Physics Playground integration) -->
+        <section id="connect" class="connect-section">
+            <div class="connect-container">
+                <!-- Left: Form and Email -->
+                <div class="connect-header">
+                    <div class="connect-meta">
+                        <span class="connect-number">07</span>
+                        <div class="connect-line"></div>
+                        <span class="connect-badge">Consultation</span>
+                    </div>
+                    <h2 class="connect-heading">Initiate<br>Build</h2>
+                    <p class="connect-subtitle">Ready to automate your operations or deploy bespoke software? Fill out your inquiry below and we'll draft the architecture.</p>
+                    
+                    <a href="mailto:contact@badmanengineering.com" class="connect-email" id="email-address-link">contact@badmanengineering.com</a>
+                    
+                    <!-- Contact Form -->
+                    <div class="connect-form-wrapper">
+                        <div class="form-group">
+                            <label for="client-email" class="form-label">Company Email</label>
+                            <input type="email" id="client-email" class="form-input" placeholder="engineering@company.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <span class="form-label">Select Required Capabilities:</span>
+                            <div class="connect-services-grid">
+                                <button type="button" class="service-pill" data-service="Web Development">Web Dev</button>
+                                <button type="button" class="service-pill" data-service="App Development">App Dev</button>
+                                <button type="button" class="service-pill" data-service="Interior Management">Interior Management</button>
+                                <button type="button" class="service-pill" data-service="Inventory Management">Inventory Systems</button>
+                                <button type="button" class="service-pill" data-service="Automatic Billing">Auto Billing</button>
+                                <button type="button" class="service-pill" data-service="AI Tools Integration">AI Tools</button>
+                            </div>
+                        </div>
+                        
+                        <button type="button" id="send-mail-btn" class="send-btn">
+                            <span>Submit Request</span>
+                            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M1.61 21.06L22.07 12 1.61 2.94 1.6 10.3l14.55 1.7-14.55 1.7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Right: Matter.js Physics Canvas -->
+                <div class="physics-wrapper">
+                    <p class="physics-title">Interactive Gravity Field — Drag & Toss Operational Assets</p>
+                    <div id="physics-container" class="physics-container"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 08: Word Reveal Loop -->
+        <section id="marquee-page" class="marquee-page-section">
+            <div class="word-reveal-wrapper">
+                <h2 id="word-reveal-text" class="word-reveal-text"></h2>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="portfolio-footer">
+            <div class="footer-container">
+                <div class="footer-left">
+                    <p class="footer-copy">&copy; 2026 BAD MAN Engineering Solution. All rights reserved.</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="https://github.com" target="_blank" class="footer-link">GitHub</a>
+                        <a href="https://linkedin.com" target="_blank" class="footer-link">LinkedIn</a>
+                        <a href="https://twitter.com" target="_blank" class="footer-link">Twitter</a>
+                        <a href="mailto:contact@badmanengineering.com" class="footer-link">Inquire</a>
+                    </div>
+                    <div class="footer-time">
+                        <span class="time-dot"></span>
+                        <span id="footer-clock" class="footer-clock">00:00:00 AM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Moving Marquee Ticker -->
+            <div class="bottom-ticker-container">
+                <div class="bottom-ticker-track">
+                    <div class="bottom-ticker-content">
+                        BAD MAN ENGINEERING SOLUTION <span class="ticker-dot">&bull;</span> HIGH PERFORMANCE SYSTEMS <span class="ticker-dot">&bull;</span> WEB DEV <span class="ticker-dot">&bull;</span> APP DEV <span class="ticker-dot">&bull;</span> INTERIOR MANAGEMENT <span class="ticker-dot">&bull;</span> INVENTORY SYSTEMS <span class="ticker-dot">&bull;</span> AUTO BILLING <span class="ticker-dot">&bull;</span> AI INTEGRATION <span class="ticker-dot">&bull;</span> 
+                    </div>
+                    <div class="bottom-ticker-content" aria-hidden="true">
+                        BAD MAN ENGINEERING SOLUTION <span class="ticker-dot">&bull;</span> HIGH PERFORMANCE SYSTEMS <span class="ticker-dot">&bull;</span> WEB DEV <span class="ticker-dot">&bull;</span> APP DEV <span class="ticker-dot">&bull;</span> INTERIOR MANAGEMENT <span class="ticker-dot">&bull;</span> INVENTORY SYSTEMS <span class="ticker-dot">&bull;</span> AUTO BILLING <span class="ticker-dot">&bull;</span> AI INTEGRATION <span class="ticker-dot">&bull;</span> 
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Custom Animated Cursor Elements -->
+    <div class="custom-cursor-dot" id="cursor-dot"></div>
+    <div class="custom-cursor-ring" id="cursor-ring"></div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
